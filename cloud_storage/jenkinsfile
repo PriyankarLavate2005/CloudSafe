@@ -1,0 +1,34 @@
+pipeline {
+    agent any   // run on any available agent
+
+    stages {
+        stage('Checkout') {
+            steps {
+                
+                checkout scm
+            }
+        }
+        stage('Build') {
+            steps {
+                script {
+                    echo "Starting Build Stage"
+                    sh 'node -v'
+                    sh 'echo "This is a test log from shell script"'
+                }
+            }
+        }
+        stage('Test Logs') {
+            steps {
+                script {
+                    echo "🔎 Printing logs to Jenkins console"
+                    sh 'node -e "console.log(\'Hello from Node.js inside Jenkins!\')"'
+                }
+            }
+        }
+    }
+    post {
+        always {
+            echo "Pipeline finished, check console for logs"
+        }
+    }
+}
