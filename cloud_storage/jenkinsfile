@@ -11,6 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 script {
+                    echo "hello"
                     echo "Starting Build Stage"
                     sh 'node -v'
                     sh 'echo "This is a test log from shell script"'
